@@ -1,59 +1,67 @@
-## Title of the Project
-Small description about the project like one below
-The integration of a chatbot within a hostel booking system, aimed at streamlining the reservation process for students and improving the overall user experience.
+## IoT-Enabled Specialized Farm Management System for Vetiver Cultivation
+An integrated farm management platform and IoT sensing architecture tailored for long-cycle vetiver root cultivation, combining automated financial tracking, Aadhaar OCR farmer onboarding, environmental telemetry, and an illustrative root-growth model.
 
 ## About
-<!--Detailed Description about the project-->
-Tailored Chatbot for Hostel Booking System is a project designed to integrate a chatbot that leverages advanced natural language processing techniques to understand and respond to user queries to the hostel booking system. Traditional hostel booking processes are often time-consuming and involve manual searches and extensive communication with hostel staff. This project seeks to overcome these challenges by creating an easy-to-use chatbot interface that assists students in addressing inquiries.
+Vetiver (*Chrysopogon zizanioides*) is a perennial root crop requiring 10 to 12 months to mature, with nearly all economic value realized in a single lump-sum harvest determined by dry root mass. Conventional farm management software is built for annual crops with above-ground yields and fails to handle prolonged pre-harvest expense tracking or sub-surface environmental visibility.
+
+This project bridges that gap by pairing a **developed web-based management platform** with a **proposed ESP32-based IoT sensing layer**:
+- **Management Layer (Developed):** A modular Next.js and TypeScript web application backed by Supabase (PostgreSQL) that automates farmer onboarding via Aadhaar OCR, organizes fields as individual projects, tracks expenses and sales across the full growing cycle, computes real-time Profit & Loss (P&L), and generates downloadable PDF/Excel reports.
+- **Sensing & Growth Modeling Layer (Proposed & Simulated):** An ESP32 DevKit V1 sensor node architecture designed to log soil moisture, soil temperature, air temperature, and air humidity every 15 minutes into the shared database alongside an illustrative Python-based mathematical root-extension model.
 
 ## Features
-<!--List the features of the project as shown below-->
-- Implements advance neural network method.
-- A framework based application for deployment purpose.
-- High scalability.
-- Less time complexity.
-- A specific scope of Chatbot response model, using json data format.
+- **Automated Farmer Onboarding (Aadhaar OCR):** Extracts farmer identity details from uploaded Aadhaar documents using Tesseract OCR with soft-delete archiving support.
+- **Project-Based Field & Ledger Management:** Organizes individual plots/acreage as dedicated projects with categorized debit/credit tracking (labour, transport, tractor ploughing, manure, food, investment, and harvest sales).
+- **Real-Time Profit & Loss (P&L) Analytics:** Automatically calculates per-project and farm-wide balances, available cash, and expense-vs-revenue breakdowns via interactive dashboard charts.
+- **Automated Report Generation:** Filters transactions by customer, project, or custom date ranges and exports formatted financial summaries to PDF (via jsPDF) and Excel.
+- **IoT Environmental Sensing Architecture:** Proposed 3.3V ESP32 DevKit V1 hardware node integrating capacitive soil moisture, DS18B20 waterproof soil temperature, and DHT11 air temperature/humidity sensors pushing JSON payloads over HTTPS POST.
+- **Illustrative Root-Length Trajectory Simulation:** Python-implemented mathematical growth model linking soil temperature $g(T)$ and moisture $h(H)$ response functions to daily root extension.
 
 ## Requirements
-<!--List the requirements of the project as shown below-->
-* Operating System: Requires a 64-bit OS (Windows 10 or Ubuntu) for compatibility with deep learning frameworks.
-* Development Environment: Python 3.6 or later is necessary for coding the sign language detection system.
-* Deep Learning Frameworks: TensorFlow for model training, MediaPipe for hand gesture recognition.
-* Image Processing Libraries: OpenCV is essential for efficient image processing and real-time hand gesture recognition.
-* Version Control: Implementation of Git for collaborative development and effective code management.
-* IDE: Use of VSCode as the Integrated Development Environment for coding, debugging, and version control integration.
-* Additional Dependencies: Includes scikit-learn, TensorFlow (versions 2.4.1), TensorFlow GPU, OpenCV, and Mediapipe for deep learning tasks.
+- **Web Application Stack:** Next.js, TypeScript, React, jsPDF, Recharts / Chart.js, deployed on Vercel.
+- **Backend & Database:** Next.js REST API Routes, Supabase (PostgreSQL), Tesseract OCR.
+- **IoT Hardware & Firmware (Proposed):** ESP32 DevKit V1 (3.3V logic, 2.4 GHz Wi-Fi), Capacitive Soil Moisture Sensor v1.2, DS18B20 Waterproof 1-Wire Soil Temperature Probe ($4.7\text{ k}\Omega$ pull-up), DHT11 Digital Air Temp/Humidity Sensor ($10\text{ k}\Omega$ pull-up), 5V Solar/Battery/Adapter power supply, programmed in Arduino C++.
+- **Growth Modeling & Simulation:** Python 3.x (NumPy, Matplotlib) for synthetic sensor generation and root-length trajectory simulation.
+- **Development Tools:** Git / GitHub for version control and Visual Studio Code (VS Code) as the IDE.
 
 ## System Architecture
-<!--Embed the system architecture diagram as shown below-->
+![End-to-End System Architecture](./combined-architecture.png)
 
-![Screenshot 2023-11-25 133637](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/a60c11f3-0a11-47fb-ac89-755d5f45c995)
-
+*Architecture Overview:*
+1. **Layer 1 – Physical Field:** Vetiver crop monitored by Capacitive Soil Moisture (GPIO 34), DS18B20 Soil Temp (GPIO 4), and DHT11 Air Temp/Humidity (GPIO 15) sensors.
+2. **Layer 2 – Edge:** ESP32 DevKit V1 sampling at 15-minute intervals and transmitting JSON over HTTPS POST.
+3. **Layer 3 – Cloud Data:** Supabase REST API & PostgreSQL (`farmers`, `projects`, `transactions`, `sensor_readings`, `reports`).
+4. **Layer 4 – Application:** Next.js on Vercel running Aadhaar OCR, P&L Engine, Dashboard, and PDF Report Generator.
+5. **Layer 5 – User:** Browser and mobile interface for farmers and administrators.
 
 ## Output
 
-<!--Embed the Output picture at respective places as shown below as shown below-->
-#### Output1 - Name of the output
+#### Output 1 - Farmer Management & Aadhaar OCR Onboarding
+![Farmer Management Screen](./farmer-management-ui.png)
 
-![Screenshot 2023-11-25 134037](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/8c2b6b5c-5ed2-4ec4-b18e-5b6625402c16)
+![Aadhaar OCR Extraction](./aadhaar-ocr-ui.png)
 
-#### Output2 - Name of the output
-![Screenshot 2023-11-25 134253](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/5e05c981-05ca-4aaa-aea2-d918dcf25cb7)
+#### Output 2 - Main Financial Dashboard & Expense Tracking
+![Main Financial Dashboard](./financial-dashboard.png)
 
-Detection Accuracy: 96.7%
-Note: These metrics can be customized based on your actual performance evaluations.
+#### Output 3 - Project-Specific Transaction Ledger
+![Project Transaction Ledger](./transaction-ledger.png)
 
+#### Output 4 - Automated Financial Report Preview & Export
+![Automated Report Generation](./report-generation.png)
+
+#### Output 5 - Illustrative Root-Length Trajectory Simulation (100 Days)
+![Root Length Trajectory](./root-growth-simulation.png)
+
+- **Simulated Root Extension (Day 100):** ~17.8 cm (based on synthetic 100-day soil moisture and temperature inputs; illustrative model output pending field calibration).
 
 ## Results and Impact
-<!--Give the results and impact as shown below-->
-The Sign Language Detection System enhances accessibility for individuals with hearing and speech impairments, providing a valuable tool for inclusive communication. The project's integration of computer vision and deep learning showcases its potential for intuitive and interactive human-computer interaction.
+The IoT-Enabled Specialized Farm Management System streamlines long-cycle agricultural operations by eliminating manual ledger errors and giving vetiver farmers structured financial visibility across a 10-to-12-month pre-harvest window. By unifying Aadhaar-based farmer onboarding, project-level P&L accounting, and instant PDF/Excel reporting within a single platform, the system reduces administrative overhead and supports transparent decision-making ahead of single-harvest payouts.
 
-This project serves as a foundation for future developments in assistive technologies and contributes to creating a more inclusive and accessible digital environment.
+Furthermore, linking environmental telemetry (`sensor_readings`) directly to field identifiers (`project_id`) establishes a scalable foundation for precision root-crop agronomy. Future deployment of ruggedized IP67/LoRaWAN sensor nodes and calibration of the root-growth model against physical field samples will enable predictive harvest-yield estimation for smallholder and commercial vetiver growers.
 
 ## Articles published / References
-1. N. S. Gupta, S. K. Rout, S. Barik, R. R. Kalangi, and B. Swampa, “Enhancing Heart Disease Prediction Accuracy Through Hybrid Machine Learning Methods ”, EAI Endorsed Trans IoT, vol. 10, Mar. 2024.
-2. A. A. BIN ZAINUDDIN, “Enhancing IoT Security: A Synergy of Machine Learning, Artificial Intelligence, and Blockchain”, Data Science Insights, vol. 2, no. 1, Feb. 2024.
-
-
-
-
+1. N. D. Yogendra *et al.*, "Performance of early maturing vetiver (*Chrysopogon zizanioides*) for productivity and nutrient use efficiency under different fertilizer levels," *Journal of Plant Nutrition*, vol. 49, no. 7, p. 1173, 2026.
+2. J. K. Patil and V. S. Mandlik, "Enhanced Soil Classification and Moisture Monitoring System Using Raspberry Pi 3B+ with IoT Integration," in *Proc. 2025 IEEE DELCON*, 2025.
+3. R. Pandurangan *et al.*, "An IoT-Enabled Smart Farming System Using LoRa: Integrating Meteorological and Sensor Data for Optimized Irrigation and Crop Health Monitoring," *Lecture Notes in Networks and Systems*, 2026.
+4. R. Soni, M. Patel, A. Patel, and S. Joshi, "An IoT-Enabled Precision Agriculture Framework with Real-Time Environmental Monitoring and Automated Irrigation Control," in *Proc. 3rd Int. Conf. on Intelligent Cyber Physical Systems and Internet of Things (ICOICI)*, 2025, pp. 1307–1312.
+5. S. Das *et al.*, "SoilSense: An IoT-Based Soil Health Monitoring System for Smallholder Farmers in Bangladesh to Support Sustainable Agriculture," in *Proc. 2025 7th Int. Conf. on Electrical Information and Communication Technology (EICT)*, Khulna, Bangladesh, 2025, pp. 1–6.
